@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2>404 - Not Found</h2>
+    <p class="muted">The page you’re looking for doesn’t exist, or the event is not approved.</p>
+    <a class="btn" href="{% url 'event_list' %}">Go to events</a>
+  </div>
+{% endblock %}

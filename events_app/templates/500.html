@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Server Error{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2>500 - Server Error</h2>
+    <p class="muted">Something went wrong. Please try again later.</p>
+    <a class="btn" href="{% url 'event_list' %}">Go to events</a>
+  </div>
+{% endblock %}

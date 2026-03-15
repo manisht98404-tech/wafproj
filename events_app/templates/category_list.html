@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Event Categories</h1>
+    <p class="text-muted mb-0">Browse approved events by category.</p>
+</div>
+
+{% if categories %}
+<div class="row g-4">
+    {% for cat in categories %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card event-card h-100 p-4">
+            <div class="mb-3">
+                <span class="badge badge-category px-3 py-2">{{ cat.name }}</span>
+            </div>
+
+            <h4 class="mb-2">{{ cat.name }}</h4>
+
+            {% if cat.description %}
+                <p class="text-muted mb-4">{{ cat.description }}</p>
+            {% else %}
+                <p class="text-muted mb-4">Explore events available in this category.</p>
+            {% endif %}
+
+            <div class="mt-auto">
+                <a href="{% url 'category_events' cat.id %}" class="btn btn-primary w-100">
+                    View Events
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card p-5 text-center">
+    <h4>No categories available</h4>
+    <p class="text-muted mb-3">Categories will appear here once added by the admin.</p>
+    <a href="/admin/" class="btn btn-warning">Go to Admin</a>
+</div>
+{% endif %}
+
+{% endblock %}
